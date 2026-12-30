@@ -7,6 +7,9 @@ import { AuthPage } from "./pages/AuthPage.jsx";
 import { DashboardPage } from "./pages/DashboardPage.jsx";
 import { StaffPage } from "./pages/StaffPage.jsx";
 import { SimpleRolePage } from "./pages/SimpleRolePage.jsx";
+import { OrdersPage } from "./pages/OrdersPage.jsx";
+import { LocationsPage } from "./pages/LocationsPage.jsx";
+import { BillingPage } from "./pages/BillingPage.jsx";
 
 function SignedInRoute() {
   const { user } = useRole();
@@ -29,7 +32,13 @@ export default function App() {
               <Route path="/staff" element={<StaffPage />} />
             </Route>
             <Route element={<RoleRoute page="orders" />}>
-              <Route path="/orders" element={<SimpleRolePage page="orders" />} />
+              <Route path="/orders" element={<OrdersPage />} />
+            </Route>
+            <Route element={<RoleRoute page="locations" />}>
+              <Route path="/locations" element={<LocationsPage />} />
+            </Route>
+            <Route element={<RoleRoute page="billing" />}>
+              <Route path="/billing" element={<BillingPage />} />
             </Route>
             <Route element={<RoleRoute page="reports" />}>
               <Route path="/reports" element={<SimpleRolePage page="reports" />} />

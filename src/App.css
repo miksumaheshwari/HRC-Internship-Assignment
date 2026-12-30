@@ -81,6 +81,31 @@
 .account-role-select { min-height: 34px; padding: 6px 8px; border: 1px solid #ccd0d8; border-radius: 4px; background: #fff; color: #23252b; }
 .text-button:disabled { cursor: not-allowed; opacity: .55; }
 .simple-list { display: grid; gap: 8px; padding-left: 20px; font-size: 13px; }
+.order-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.order-filters .search-control { min-width: 145px; }
+.menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.menu-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgb(20 22 26 / 55%); }
+.menu-manager { display: grid; gap: 12px; width: min(100%, 760px); max-height: min(90vh, 850px); overflow: auto; padding: 20px; border: 1px solid #d8d4cb; border-radius: 10px; background: #faf9f6; box-shadow: 0 20px 60px rgb(0 0 0 / 24%); }
+.menu-manager-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.menu-manager-heading h2, .menu-manager h3 { margin: 4px 0 0; }
+.menu-manager .staff-table input { width: 110px; min-height: 34px; padding: 6px 8px; border: 1px solid #ccd0d8; border-radius: 4px; }
+.danger-button { color: #a33124; }
+.menu-item, .kot-ticket { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid #e1e3e8; border-radius: 4px; background: #fff; }
+.menu-item h3, .kot-ticket h3 { margin: 6px 0 9px; font-size: 14px; }
+.menu-item strong { font-size: 13px; }
+.menu-item .section-label { font-size: 9px; }
+.menu-item button:disabled { cursor: not-allowed; opacity: .55; }
+.order-create-form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.order-create-form .search-control { min-width: 160px; }
+.order-total { display: flex; justify-content: space-between; max-width: 420px; padding-top: 10px; border-top: 1px solid #e7e9ed; }
+.quantity-controls { display: flex; align-items: center; gap: 9px; }
+.kot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kot-ticket { display: block; align-self: start; }
+.kot-ticket ul { display: grid; gap: 7px; padding-left: 19px; font-size: 13px; }
+.status-pill { display: inline-block; padding: 4px 8px; border: 1px solid #d8dbe1; border-radius: 12px; color: #555b66; font-size: 10px; }
+.status-ready, .status-served { border-color: #bdd9c8; color: #286342; }
+.status-preparing { border-color: #e8d4a4; color: #795914; }
+.billing-summary { max-width: 640px; }
 .mobile-header { display: none; }
 .menu-button { min-height: 36px; padding: 7px 10px; border: 1px solid #ccd0d8; border-radius: 4px; background: #fff; color: #333; }
 
@@ -99,6 +124,7 @@
 @media (max-width: 900px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .staff-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 650px) {
@@ -112,6 +138,9 @@
   .topbar { min-height: 60px; padding: 12px 16px; }
   .page-container { padding: 16px; }
   .page-heading h1 { font-size: 21px; }
+  .order-filters { width: 100%; }
+  .order-filters .search-control { flex: 1 1 130px; }
+  .menu-grid, .kot-grid { grid-template-columns: 1fr; }
   .chart { height: 190px; gap: 8px; }
   .topbar { align-items: flex-start; }
   .profile-panel { gap: 6px; }

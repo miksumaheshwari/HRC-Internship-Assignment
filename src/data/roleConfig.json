@@ -1,15 +1,17 @@
 {
   "roles": ["Admin", "Manager", "Receptionist", "Waiter"],
   "pagesByRole": {
-    "Admin": ["dashboard", "staff", "orders", "reports"],
-    "Manager": ["dashboard", "staff", "orders", "reports"],
-    "Receptionist": ["dashboard", "orders"],
+    "Admin": ["dashboard", "staff", "orders", "locations", "billing", "reports"],
+    "Manager": ["dashboard", "staff", "orders", "locations", "billing", "reports"],
+    "Receptionist": ["dashboard", "orders", "locations", "billing"],
     "Waiter": ["dashboard", "orders"]
   },
   "pageInfo": {
     "dashboard": { "label": "Dashboard", "path": "/dashboard" },
     "staff": { "label": "Staff management", "path": "/staff" },
-    "orders": { "label": "Orders", "path": "/orders" },
+    "orders": { "label": "Orders / KOT", "path": "/orders" },
+    "locations": { "label": "Tables & rooms", "path": "/locations" },
+    "billing": { "label": "Billing", "path": "/billing" },
     "reports": { "label": "Reports", "path": "/reports" }
   },
   "roleDescriptions": {

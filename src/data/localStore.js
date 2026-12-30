@@ -1,4 +1,4 @@
-import roleConfig from "./roleConfig.json";
+import roleConfig from "./roleConfig.json" with { type: "json" };
 
 const { roles } = roleConfig;
 const registrationRoles = ["Receptionist", "Waiter"];
@@ -7,6 +7,9 @@ const USERS_KEY = "dineflow-demo-users-v2";
 const STAFF_KEY = "dineflow-demo-staff-v2";
 const STAFF_SEED_MIGRATION_KEY = "dineflow-demo-staff-seed-v1";
 const SESSION_KEY = "dineflow-demo-session-v2";
+const ORDERS_KEY = "dineflow-demo-orders-v1";
+const LOCATIONS_KEY = "dineflow-demo-locations-v1";
+const MENU_KEY = "dineflow-demo-menu-v1";
 const ROLE_MIGRATION_KEY = "dineflow-demo-role-cleanup-v2";
 const HASH_ROUNDS = 600000;
 
@@ -294,7 +297,8 @@ export function getLocalStaff(fallback) {
     const stored = JSON.parse(raw);
     if (!Array.isArray(stored)) return fallback;
 
-    // Add new sample staff once without changing stored login profiles.
+    // Add the new sample staff once to existing browser data, while keeping
+    // the user's existing staff records and login profiles intact.
     if (localStorage.getItem(STAFF_SEED_MIGRATION_KEY) !== "done") {
       const knownIds = new Set(stored.map((person) => person?.id));
       const additions = fallback.filter((person) => person.id >= 4 && !knownIds.has(person.id));
@@ -313,5 +317,57 @@ export function getLocalStaff(fallback) {
 
 export function saveLocalStaff(staff) {
   return writeArray(STAFF_KEY, staff);
+}
+
+export function getLocalOrders() {
+  return readArray(ORDERS_KEY).filter((order) => order
+    && typeof order.id === "string"
+    && Array.isArray(order.items)
+    && typeof order.status === "string");
+}
+
+export function saveLocalOrders(orders) {
+  return writeArray(ORDERS_KEY, orders);
+}
+
+export function getLocalLocations(fallback) {
+  try {
+    const stored = JSON.parse(localStorage.getItem(LOCATIONS_KEY) ?? "null");
+    if (!stored || !Array.isArray(stored.tables) || !Array.isArray(stored.rooms)) return fallback;
+    return stored;
+  } catch {
+    return fallback;
+  }
+}
+
+export function saveLocalLocations(locations) {
+  try {
+    localStorage.setItem(LOCATIONS_KEY, JSON.stringify(locations));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function getLocalMenu(fallback) {
+  try {
+    const raw = localStorage.getItem(MENU_KEY);
+    if (raw === null) return fallback;
+    const stored = JSON.parse(raw);
+    if (!Array.isArray(stored)) return fallback;
+    return stored.filter((item) => item
+      && typeof item.id === "string"
+      && typeof item.name === "string"
+      && typeof item.category === "string"
+      && Number.isFinite(Number(item.price))
+      && Number(item.price) > 0
+      && typeof item.available === "boolean");
+  } catch {
+    return fallback;
+  }
+}
+
+export function saveLocalMenu(menu) {
+  return writeArray(MENU_KEY, menu);
 }
 

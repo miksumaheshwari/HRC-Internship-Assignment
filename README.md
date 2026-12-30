@@ -23,13 +23,30 @@ A simple React + Vite practice app for the Intern 1 Admin/Dashboard part of the 
 - Staff records can be added, edited in a popup, deleted, and searched. Admin and Manager views can also change the saved role for registered demo accounts from Staff management. They can edit a login profile's name/email, set a new password, or delete that demo profile there.
 - Dashboard KPIs, weekly sales chart, orders, and reports use sample JSON data. Sales editing and sales-history screens are not included.
 - Dashboard metrics, sample staff, and role configuration are stored as JSON files under `src/data/`.
+- The Orders page has a sample searchable menu, category and availability filters, a quantity cart, rupee totals, and a KOT board. Orders move through New → Preparing → Ready → Served and are saved in this browser under `dineflow-demo-orders-v1`.
+- **Manage menu** on Orders / KOT opens controls to add items, edit prices, and delete items. These changes are saved in this browser under `dineflow-demo-menu-v1`; existing cart lines and orders keep their saved prices.
+- Tables & rooms uses `src/data/locationsData.json` for sample locations and stores availability in `dineflow-demo-locations-v1`. The order form offers available locations and marks the selected one occupied when creating an order.
+- Billing reads the same saved orders and lets a staff member mark a demo bill as billed. It does not calculate tax, create a legal invoice, or take/process payments.
 - Forgot-password only explains the demo limitation; it does not send an email or change a password.
 
 ## Where data is stored
 
-Profile and staff records are saved in this browser's `localStorage` for the app's local address (origin), under keys `dineflow-demo-users-v2` and `dineflow-demo-staff-v2`. The active login email is kept in `sessionStorage` for the current browser tab session. This data is on this device/browser; it is not in the project folder, not uploaded to a server, and not shared across devices. Clearing browser site data removes it. A different local port, such as `5174` instead of `5173`, is a different origin and has separate local storage.
+Profile, staff, menu, orders, and location records are saved in this browser's `localStorage` for the app's local address (origin), under keys `dineflow-demo-users-v2`, `dineflow-demo-staff-v2`, `dineflow-demo-menu-v1`, `dineflow-demo-orders-v1`, and `dineflow-demo-locations-v1`. The active login email is kept in `sessionStorage` for the current browser tab session. This data is on this device/browser; it is not in the project folder, not uploaded to a server, and not shared across devices. Clearing browser site data removes it. A different local port, such as `5174` instead of `5173`, is a different origin and has separate local storage.
 
 In Edge, you can inspect it with **F12 -> Application -> Local Storage -> the localhost address**.
+
+## Order workflow check
+
+1. Sign in as Admin, Manager, or Receptionist and open **Tables & rooms**. Confirm sample tables and rooms show Available.
+2. Open **Orders / KOT**.
+3. Search for a dish, choose a category, and switch between available-only and all menu items.
+4. Add a dish, increase/decrease its quantity, and check that the rupee total changes.
+5. Choose an available table or room and create the order. Confirm the selected location changes to Occupied in Tables & rooms.
+6. Confirm the ticket appears in Kitchen order tickets; advance it through Preparing, Ready, and Served.
+7. Open **Billing**, verify the same order and total appear, then mark its bill as billed.
+8. Refresh the app and confirm the order, KOT status, bill status, and location availability remain saved in this browser.
+
+Run `npm test` to check menu search/filter rules, quantity totals, location reservation, order persistence, KOT status transitions, and billing persistence. Run `npm run build` to verify the production bundle. The browser checklist above remains useful for checking the screens and navigation manually.
 
 ## Suggested 14-day team plan
 
